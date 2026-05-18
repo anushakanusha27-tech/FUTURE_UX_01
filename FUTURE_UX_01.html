@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PeakForm — Personal Training</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0d0d0d;
+    --white: #fafaf8;
+    --cream: #f5f2ec;
+    --accent: #c8f542;
+    --accent-dark: #9ec22e;
+    --mid: #6b6b6b;
+    --border: #e2ddd6;
+    --card: #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 5vw;
+    background: rgba(250,250,248,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    animation: slideDown 0.6s ease both;
+  }
+
+  @keyframes slideDown {
+    from { transform: translateY(-100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.7rem;
+    letter-spacing: 0.05em;
+    color: var(--black);
+    text-decoration: none;
+  }
+
+  .logo span { color: var(--accent-dark); }
+
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none; color: var(--mid);
+    font-size: 0.9rem; font-weight: 500;
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--black); }
+
+  .nav-cta {
+    background: var(--black); color: var(--white) !important;
+    padding: 0.55rem 1.4rem; border-radius: 100px;
+    font-weight: 600 !important;
+    transition: background 0.2s, transform 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--accent-dark) !important; color: var(--black) !important; transform: scale(1.04); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 0 5vw;
+    padding-top: 80px;
+    gap: 4rem;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    right: -100px; top: -100px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(200,245,66,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-content { animation: fadeUp 0.8s 0.2s ease both; }
+
+  @keyframes fadeUp {
+    from { transform: translateY(40px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--accent); color: var(--black);
+    font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 0.4rem 1rem; border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-badge::before { content: '●'; font-size: 0.5rem; }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    margin-bottom: 1.5rem;
+  }
+
+  h1 em {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    color: var(--accent-dark);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--mid);
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--black); color: var(--white);
+    padding: 0.9rem 2rem; border-radius: 100px;
+    font-weight: 600; font-size: 0.95rem;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+
+  .btn-primary:hover { background: var(--accent-dark); color: var(--black); transform: scale(1.04); }
+
+  .btn-secondary {
+    color: var(--black); font-weight: 500;
+    text-decoration: none; font-size: 0.95rem;
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    border-bottom: 2px solid var(--black);
+    padding-bottom: 2px;
+    transition: gap 0.2s;
+  }
+
+  .btn-secondary:hover { gap: 0.7rem; }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3rem;
+    padding-top: 2rem; border-top: 1px solid var(--border);
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem; line-height: 1;
+    color: var(--black);
+  }
+
+  .stat-label {
+    font-size: 0.8rem; color: var(--mid);
+    font-weight: 500; margin-top: 0.2rem;
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+
+  /* HERO IMAGE SIDE */
+  .hero-visual {
+    animation: fadeUp 0.8s 0.4s ease both;
+    position: relative;
+  }
+
+  .hero-img-wrap {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    aspect-ratio: 4/5;
+    background: linear-gradient(145deg, #e8e4da 0%, #d4cfc4 100%);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .hero-img-placeholder {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 1rem; color: #999;
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+
+  .hero-img-placeholder .icon {
+    font-size: 5rem; opacity: 0.4;
+  }
+
+  .floating-card {
+    position: absolute;
+    background: white;
+    border-radius: 16px;
+    padding: 1rem 1.2rem;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .card-1 { bottom: 2rem; left: -2rem; min-width: 180px; }
+  .card-2 { top: 2rem; right: -2rem; animation-delay: 1.5s; }
+
+  .card-label { font-size: 0.7rem; color: var(--mid); font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.3rem; }
+  .card-value { font-size: 1.4rem; font-weight: 700; color: var(--black); }
+  .card-sub { font-size: 0.75rem; color: var(--mid); margin-top: 0.1rem; }
+
+  .rating-stars { color: #f5a623; font-size: 0.85rem; margin-bottom: 0.2rem; }
+
+  /* SECTION SHARED */
+  section { padding: 6rem 5vw; }
+
+  .section-tag {
+    font-size: 0.75rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--accent-dark);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.05;
+    letter-spacing: 0.03em;
+    margin-bottom: 1rem;
+  }
+
+  .section-sub {
+    font-size: 1rem; color: var(--mid);
+    line-height: 1.7; max-width: 500px;
+    font-weight: 300;
+  }
+
+  /* SERVICES */
+  #services { background: var(--cream); }
+
+  .services-header {
+    display: flex; justify-content: space-between;
+    align-items: flex-end; margin-bottom: 3rem; gap: 2rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .service-card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 2rem;
+    border: 1px solid var(--border);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.08); }
+  .service-card:hover::after { transform: scaleX(1); }
+
+  .service-icon {
+    font-size: 2.2rem; margin-bottom: 1rem;
+    width: 56px; height: 56px;
+    background: var(--cream); border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .service-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.25rem; margin-bottom: 0.5rem;
+  }
+
+  .service-desc { font-size: 0.9rem; color: var(--mid); line-height: 1.6; margin-bottom: 1.2rem; }
+
+  .service-price {
+    font-size: 1.4rem; font-weight: 700;
+    color: var(--black);
+  }
+
+  .service-price span { font-size: 0.8rem; font-weight: 400; color: var(--mid); }
+
+  .service-popular {
+    background: var(--accent);
+    border-color: var(--accent-dark);
+  }
+
+  .popular-badge {
+    position: absolute; top: 1.2rem; right: 1.2rem;
+    background: var(--black); color: var(--accent);
+    font-size: 0.65rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 0.25rem 0.7rem; border-radius: 100px;
+  }
+
+  /* LEAD / CTA SECTION */
+  #lead {
+    background: var(--black);
+    color: var(--white);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  #lead .section-title { color: var(--white); }
+  #lead .section-sub { color: rgba(255,255,255,0.6); }
+  #lead .section-tag { color: var(--accent); }
+
+  .trust-items { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+
+  .trust-item {
+    display: flex; align-items: center; gap: 1rem;
+    font-size: 0.95rem; color: rgba(255,255,255,0.8);
+  }
+
+  .trust-check {
+    width: 28px; height: 28px;
+    background: var(--accent); color: var(--black);
+    border-radius: 50%; display: flex;
+    align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* FORM */
+  .lead-form {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 2.5rem;
+    color: var(--black);
+  }
+
+  .form-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem; margin-bottom: 0.4rem;
+  }
+
+  .form-sub { font-size: 0.88rem; color: var(--mid); margin-bottom: 1.8rem; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+  .form-row .form-group { margin-bottom: 0; }
+
+  label { font-size: 0.8rem; font-weight: 600; color: var(--black); letter-spacing: 0.03em; }
+
+  input, select, textarea {
+    padding: 0.8rem 1rem;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    background: var(--white);
+    color: var(--black);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+
+  input:focus, select:focus, textarea:focus { border-color: var(--accent-dark); }
+
+  textarea { resize: vertical; min-height: 90px; }
+
+  .btn-form {
+    width: 100%;
+    background: var(--black); color: var(--white);
+    padding: 1rem; border-radius: 100px;
+    font-weight: 600; font-size: 1rem;
+    border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    margin-top: 0.5rem;
+  }
+
+  .btn-form:hover { background: var(--accent-dark); color: var(--black); transform: scale(1.02); }
+
+  .form-disclaimer {
+    font-size: 0.75rem; color: var(--mid);
+    text-align: center; margin-top: 0.8rem;
+  }
+
+  /* TESTIMONIALS */
+  #testimonials { background: var(--cream); }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .testimonial-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 2rem;
+    border: 1px solid var(--border);
+    transition: transform 0.3s;
+  }
+
+  .testimonial-card:hover { transform: translateY(-4px); }
+
+  .t-stars { color: #f5a623; font-size: 1rem; margin-bottom: 1rem; }
+
+  .t-quote {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--black);
+    margin-bottom: 1.5rem;
+  }
+
+  .t-author { display: flex; align-items: center; gap: 0.75rem; }
+
+  .t-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 1rem; color: var(--black);
+    flex-shrink: 0;
+  }
+
+  .t-name { font-weight: 600; font-size: 0.9rem; }
+  .t-role { font-size: 0.78rem; color: var(--mid); }
+
+  /* PROCESS */
+  #process { background: var(--white); }
+
+  .process-header { text-align: center; margin-bottom: 4rem; }
+  .process-header .section-sub { margin: 0 auto; }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    position: relative;
+  }
+
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 2rem; left: 10%; right: 10%;
+    height: 2px;
+    background: linear-gradient(to right, var(--accent), var(--accent-dark));
+    z-index: 0;
+  }
+
+  .process-step {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    padding: 0 1rem;
+  }
+
+  .step-num {
+    width: 64px; height: 64px;
+    background: var(--white);
+    border: 2.5px solid var(--accent-dark);
+    border-radius: 50%;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    color: var(--black);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.2rem;
+    transition: background 0.3s;
+  }
+
+  .process-step:hover .step-num { background: var(--accent); }
+
+  .step-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.5rem; }
+  .step-desc { font-size: 0.83rem; color: var(--mid); line-height: 1.6; }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    color: var(--white);
+    padding: 4rem 5vw 2rem;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .footer-brand .logo { color: var(--white); display: block; margin-bottom: 1rem; }
+  .footer-brand p { font-size: 0.88rem; color: rgba(255,255,255,0.5); line-height: 1.6; }
+
+  .footer-col h4 { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-col a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--white); }
+
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.82rem; color: rgba(255,255,255,0.4);
+  }
+
+  /* SCROLL ANIMATIONS */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding-top: 100px; }
+    .hero-visual { display: none; }
+    .services-grid { grid-template-columns: 1fr; }
+    #lead { grid-template-columns: 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .process-steps::before { display: none; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .services-header { flex-direction: column; align-items: flex-start; }
+    .form-row { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Peak<span>Form</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">How It Works</a></li>
+    <li><a href="#testimonials">Results</a></li>
+    <li><a href="#lead" class="nav-cta">Get Started</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-badge">Certified Personal Training</div>
+    <h1>Train Smarter.<br><em>Look Better.</em><br>Live Longer.</h1>
+    <p class="hero-sub">1-on-1 coaching programs built around your body, your goals, and your schedule. No guesswork — just proven methods and real results.</p>
+    <div class="hero-actions">
+      <a href="#lead" class="btn-primary">Book a Free Consultation →</a>
+      <a href="#process" class="btn-secondary">How it works ↓</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Clients Transformed</div>
+      </div>
+      <div>
+        <div class="stat-num">8yr</div>
+        <div class="stat-label">Experience</div>
+      </div>
+      <div>
+        <div class="stat-num">4.9★</div>
+        <div class="stat-label">Average Rating</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-img-wrap">
+      <div class="hero-img-placeholder">
+        <div class="icon">🏋️</div>
+        <span>Hero Image Placeholder</span>
+        <span style="font-size:0.75rem;opacity:0.6">Replace with trainer photo</span>
+      </div>
+    </div>
+    <div class="floating-card card-1">
+      <div class="rating-stars">★★★★★</div>
+      <div class="card-label">Client Review</div>
+      <div class="card-value" style="font-size:0.95rem;font-weight:600;">"Lost 18kg in 5 months!"</div>
+      <div class="card-sub">— Sarah M., Sydney</div>
+    </div>
+    <div class="floating-card card-2">
+      <div class="card-label">This Month</div>
+      <div class="card-value">47</div>
+      <div class="card-sub">Active clients</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header">
+    <div>
+      <div class="section-tag reveal">What We Offer</div>
+      <h2 class="section-title reveal">Programs Built<br>For Results</h2>
+    </div>
+    <p class="section-sub reveal">Every program is customised to your fitness level, lifestyle, and goals. No cookie-cutter plans.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">💪</div>
+      <div class="service-title">1-on-1 Personal Training</div>
+      <p class="service-desc">Dedicated coaching sessions tailored entirely to you. Full attention, full accountability, maximum results.</p>
+      <div class="service-price">$90 <span>/ session</span></div>
+    </div>
+    <div class="service-card service-popular reveal">
+      <div class="popular-badge">Most Popular</div>
+      <div class="service-icon">🔥</div>
+      <div class="service-title">12-Week Transformation</div>
+      <p class="service-desc">Our flagship programme. Structured weekly progression, nutrition guidance, and weekly check-ins to keep you on track.</p>
+      <div class="service-price">$799 <span>/ 12 weeks</span></div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🧠</div>
+      <div class="service-title">Online Coaching</div>
+      <p class="service-desc">Custom workout and meal plans delivered digitally, with weekly video check-ins — train anywhere, anytime.</p>
+      <div class="service-price">$149 <span>/ month</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="process-header">
+    <div class="section-tag reveal">Simple Process</div>
+    <h2 class="section-title reveal">From Sign-Up to <em style="font-family:'DM Serif Display',serif;font-style:italic;color:var(--accent-dark)">Stronger</em> in 4 Steps</h2>
+    <p class="section-sub reveal" style="margin-top:0.5rem;">Getting started is the hardest part. We make it as easy as possible.</p>
+  </div>
+  <div class="process-steps">
+    <div class="process-step reveal">
+      <div class="step-num">01</div>
+      <div class="step-title">Free Consultation</div>
+      <p class="step-desc">Tell us your goals, history, and lifestyle. Zero obligation, zero pressure.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">02</div>
+      <div class="step-title">Custom Plan</div>
+      <p class="step-desc">We build a tailored program matched to your body and schedule.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">03</div>
+      <div class="step-title">Start Training</div>
+      <p class="step-desc">Begin your sessions with full coach support every step of the way.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">04</div>
+      <div class="step-title">Track & Adjust</div>
+      <p class="step-desc">Regular reviews to celebrate progress and refine the plan as you grow.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-tag reveal">Real People. Real Results.</div>
+  <h2 class="section-title reveal">What Clients Say</h2>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-quote">"I'd tried gyms before but never stuck at it. PeakForm built a plan around my actual life — and I've not missed a session in 4 months."</p>
+      <div class="t-author">
+        <div class="t-avatar">JL</div>
+        <div>
+          <div class="t-name">James L.</div>
+          <div class="t-role">Lost 14kg · 12-Week Programme</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-quote">"The online coaching option is a game changer. I travel constantly for work — having my plan in my pocket means no excuses."</p>
+      <div class="t-author">
+        <div class="t-avatar">RP</div>
+        <div>
+          <div class="t-name">Rachel P.</div>
+          <div class="t-role">Online Coaching · 6 months</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-quote">"Not just a trainer — a coach. The mindset shifts alone have been worth every dollar. My strength has doubled since I started."</p>
+      <div class="t-author">
+        <div class="t-avatar">DK</div>
+        <div>
+          <div class="t-name">David K.</div>
+          <div class="t-role">1-on-1 Training · 8 months</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEAD CAPTURE -->
+<section id="lead">
+  <div>
+    <div class="section-tag">Free Consultation</div>
+    <h2 class="section-title">Ready to Start<br>Your Journey?</h2>
+    <p class="section-sub">Book a free 30-minute consultation. No commitment, no credit card — just a conversation about your goals.</p>
+    <div class="trust-items">
+      <div class="trust-item"><div class="trust-check">✓</div>Personalised plan from day one</div>
+      <div class="trust-item"><div class="trust-check">✓</div>Certified & experienced coaches</div>
+      <div class="trust-item"><div class="trust-check">✓</div>Flexible scheduling — online or in-person</div>
+      <div class="trust-item"><div class="trust-check">✓</div>No lock-in contracts</div>
+    </div>
+  </div>
+
+  <div class="lead-form reveal">
+    <div class="form-title">Book Your Free Session</div>
+    <p class="form-sub">Spots are limited. Secure yours today.</p>
+    <div class="form-row">
+      <div class="form-group">
+        <label>First Name</label>
+        <input type="text" placeholder="Alex">
+      </div>
+      <div class="form-group">
+        <label>Last Name</label>
+        <input type="text" placeholder="Smith">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" placeholder="alex@email.com">
+    </div>
+    <div class="form-group">
+      <label>Phone Number</label>
+      <input type="tel" placeholder="+61 400 000 000">
+    </div>
+    <div class="form-group">
+      <label>Your Primary Goal</label>
+      <select>
+        <option value="">Select a goal...</option>
+        <option>Lose Weight</option>
+        <option>Build Muscle</option>
+        <option>Improve Fitness</option>
+        <option>Train for an Event</option>
+        <option>General Health & Wellness</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Anything else we should know? (optional)</label>
+      <textarea placeholder="Injuries, availability, current fitness level..."></textarea>
+    </div>
+    <button class="btn-form">Book My Free Consultation →</button>
+    <p class="form-disclaimer">🔒 Your info is private. We never share your details.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="logo">Peak<span style="color:var(--accent-dark)">Form</span></a>
+      <p>Helping everyday people build stronger bodies and healthier lives through personalised coaching.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">1-on-1 Training</a></li>
+        <li><a href="#">12-Week Programme</a></li>
+        <li><a href="#">Online Coaching</a></li>
+        <li><a href="#">Nutrition Guidance</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Coaches</a></li>
+        <li><a href="#">Success Stories</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">hello@peakform.com</a></li>
+        <li><a href="#">+61 2 0000 0000</a></li>
+        <li><a href="#">Sydney, NSW</a></li>
+        <li><a href="#">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 PeakForm. All rights reserved.</span>
+    <span>Privacy Policy · Terms of Service</span>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Form submit
+  document.querySelector('.btn-form').addEventListener('click', () => {
+    const btn = document.querySelector('.btn-form');
+    btn.textContent = '✓ Request Sent! We\'ll be in touch soon.';
+    btn.style.background = 'var(--accent-dark)';
+    btn.style.color = 'var(--black)';
+    btn.disabled = true;
+  });
+</script>
+</body>
+</html>
